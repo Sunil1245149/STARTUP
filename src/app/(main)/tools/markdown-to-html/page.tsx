@@ -1,49 +1,66 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Copy } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
+// A more robust markdown to html converter
 const markdownToHtml = (markdown: string): string => {
-  // Basic Heading
-  markdown = markdown.replace(/^###### (.*$)/gim, '<h6>$1</h6>');
-  markdown = markdown.replace(/^##### (.*$)/gim, '<h5>$1</h5>');
-  markdown = markdown.replace(/^#### (.*$)/gim, '<h4>$1</h4>');
-  markdown = markdown.replace(/^### (.*$)/gim, '<h3>$1</h3>');
-  markdown = markdown.replace(/^## (.*$)/gim, '<h2>$1</h2>');
-  markdown = markdown.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+  if (!markdown) return '';
+  let html = markdown;
 
-  // Bold and Italic
-  markdown = markdown.replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>');
-  markdown = markdown.replace(/\*(.*)\*/gim, '<em>$1</em>');
-
-  // Lists
-  markdown = markdown.replace(/^\* (.*$)/gim, '<ul>\n<li>$1</li>\n</ul>');
-  markdown = markdown.replace(/^\s*\d+\.\s*(.*)/gim, '<ol>\n<li>$1</li>\n</ol>');
-  
-  // Links and Images
-  markdown = markdown.replace(/!\[(.*?)\]\((.*?)\)/gim, "<img alt='$1' src='$2' />");
-  markdown = markdown.replace(/\[(.*?)\]\((.*?)\)/gim, "<a href='$2'>$1</a>");
+  // Headers
+  html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+  html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+  html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+  html = html.replace(/^#### (.*$)/gim, '<h4>$1</h4>');
+  html = html.replace(/^##### (.*$)/gim, '<h5>$1</h5>');
+  html = html.replace(/^###### (.*$)/gim, '<h6>$1</h6>');
 
   // Blockquotes
-  markdown = markdown.replace(/^> (.*$)/gim, '<blockquote>$1</blockquote>');
+  html = html.replace(/^> (.*$)/gim, '<blockquote>$1</blockquote>');
+
+  // Lists
+  html = html.replace(/^\s*\n\* (.*)/gim, '<ul>\n<li>$1</li>');
+  html = html.replace(/^(\*.+)\s*\n([^\*])/gim, '$1\n</ul>\n\n$2');
+  html = html.replace(/^\s*\n\d\.(.*)/gim, '<ol>\n<li>$1</li>');
+  html = html.replace(/^(\d\..+)\s*\n([^\d\.])/gim, '$1\n</ol>\n\n$2');
   
-  // Code
-  markdown = markdown.replace(/`(.*?)`/gim, '<code>$1</code>');
+  // Bold, Italic, Strikethrough
+  html = html.replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>');
+  html = html.replace(/\*(.*)\*/gim, '<em>$1</em>');
+  html = html.replace(/~~(.*)~~/gim, '<del>$1</del>');
 
+  // Links and Images
+  html = html.replace(/!\[(.*?)\]\((.*?)\)/gim, "<img alt='$1' src='$2' />");
+  html = html.replace(/\[(.*?)\]\((.*?)\)/gim, "<a href='$2'>$1</a>");
+  
+  // Code blocks
+  html = html.replace(/```([\s\S]*?)```/gim, '<pre><code>$1</code></pre>');
+  html = html.replace(/`(.*?)`/gim, '<code>$1</code>');
+  
   // Paragraphs
-  markdown = markdown.split(/\n\n+/).map(p => p.trim() ? `<p>${p}</p>` : '').join('');
+  html = html.split(/\n\n+/).map(p => {
+    if (p.match(/<\/?(h|ul|ol|li|blockquote|pre|img|a)/)) {
+      return p;
+    }
+    return p.trim() ? `<p>${p}</p>` : '';
+  }).join('');
 
-  return markdown;
+  return html;
 };
 
 export default function MarkdownToHtmlPage() {
   const [markdown, setMarkdown] = useState('# Hello World\n\nThis is a **Markdown** to *HTML* converter.');
+  const [html, setHtml] = useState('');
   const { toast } = useToast();
 
-  const html = markdownToHtml(markdown);
+  useEffect(() => {
+    setHtml(markdownToHtml(markdown));
+  }, [markdown]);
+
 
   const copyToClipboard = () => {
     if (html) {
@@ -70,7 +87,14 @@ export default function MarkdownToHtmlPage() {
           />
         </div>
         <div className="flex flex-col gap-4">
-          <h2 className="text-lg font-semibold">HTML Output</h2>
+          <div className="flex justify-between items-center">
+            <h2 className="text-lg font-semibold">HTML Output</h2>
+            {html && (
+              <Button size="icon" variant="ghost" onClick={copyToClipboard}>
+                <Copy />
+              </Button>
+            )}
+          </div>
           <div className="relative flex-1">
             <Textarea
               value={html}
@@ -79,11 +103,6 @@ export default function MarkdownToHtmlPage() {
               className="flex-1 bg-muted font-mono"
               rows={20}
             />
-            {html && (
-              <Button size="icon" variant="ghost" className="absolute top-2 right-2" onClick={copyToClipboard}>
-                <Copy />
-              </Button>
-            )}
           </div>
         </div>
       </main>

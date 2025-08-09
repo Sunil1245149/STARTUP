@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Copy } from 'lucide-react';
+import { Copy, Wand2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 // A simple formatter function placeholder
@@ -13,12 +13,14 @@ const formatCode = (code: string, language: string) => {
   try {
     // Basic JSON formatting
     if (language === 'json') {
+      if (!code.trim()) return '';
       return JSON.stringify(JSON.parse(code), null, 2);
     }
   } catch (error) {
     return `Error formatting ${language}: ${(error as Error).message}`;
   }
   // Placeholder for other languages
+  if (!code.trim()) return '';
   return code.split('\n').map(line => line.trim()).join('\n');
 };
 
@@ -66,7 +68,10 @@ export default function CodeFormatterPage() {
             className="flex-1 font-code"
             rows={20}
           />
-          <Button onClick={handleFormat}>Format Code</Button>
+          <Button onClick={handleFormat}>
+            <Wand2 className="mr-2" />
+            Format Code
+          </Button>
         </div>
         <div className="flex flex-col gap-4">
           <div className="relative flex-1">
