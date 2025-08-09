@@ -35,6 +35,8 @@ import {
   HandCoins,
   TicketPercent,
   Wallet,
+  Scale,
+  Flame,
 } from 'lucide-react';
 
 export interface Tool {
@@ -230,6 +232,21 @@ export const toolCategories: ToolCategory[] = [
         description: 'Track your exercises, sets, and reps.',
         path: '/tools/workout-logger',
         icon: Dumbbell,
+        category: 'Health & Fitness',
+      },
+      {
+        name: 'BMI Calculator',
+        description: 'Calculate your Body Mass Index.',
+        path: '/tools/bmi-calculator',
+        icon: Scale,
+        category: 'Health & Fitness',
+        isPopular: true,
+      },
+      {
+        name: 'TDEE Calculator',
+        description: 'Estimate your daily calorie needs.',
+        path: '/tools/tdee-calculator',
+        icon: Flame,
         category: 'Health & Fitness',
       },
     ],
