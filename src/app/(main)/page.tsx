@@ -22,7 +22,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {popularTools.map((tool) => (
             <Link href={tool.path} key={tool.name} className="group">
-              <Card className="h-full transition-all duration-300 group-hover:shadow-lg group-hover:border-primary">
+              <Card className="h-full transition-all duration-300 group-hover:shadow-lg group-hover:border-primary group-hover:-translate-y-1 group-hover:scale-[1.02]">
                 <CardHeader>
                   <div className="flex justify-between items-start">
                     <div className="flex items-center gap-4">
