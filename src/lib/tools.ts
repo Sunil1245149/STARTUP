@@ -15,7 +15,8 @@ import {
   Dumbbell,
   Keyboard,
   Hash,
-  ShieldCheck
+  ShieldCheck,
+  Layers,
 } from 'lucide-react';
 
 export interface Tool {
@@ -113,6 +114,14 @@ export const toolCategories: ToolCategory[] = [
         path: '/tools/typing-speed-test',
         icon: Keyboard,
         category: 'Education',
+      },
+      {
+        name: 'Flashcard Maker',
+        description: 'Create and study with custom flashcards.',
+        path: '/tools/flashcard-maker',
+        icon: Layers,
+        category: 'Education',
+        isPopular: true,
       },
     ],
   },
