@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Plus, X, Dumbbell } from 'lucide-react';
+import { Label } from '@/components/ui/label';
 
 interface Exercise {
   id: number;
@@ -17,21 +18,24 @@ interface Exercise {
 export default function WorkoutLoggerPage() {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [exerciseName, setExerciseName] = useState('');
-  const [sets, setSets] = useState(3);
-  const [reps, setReps] = useState(10);
-  const [weight, setWeight] = useState(50);
+  const [sets, setSets] = useState('');
+  const [reps, setReps] = useState('');
+  const [weight, setWeight] = useState('');
 
   const addExercise = () => {
-    if (!exerciseName) return;
+    if (!exerciseName || !sets || !reps || !weight) return;
     const newExercise: Exercise = {
       id: Date.now(),
       name: exerciseName,
-      sets,
-      reps,
-      weight,
+      sets: Number(sets),
+      reps: Number(reps),
+      weight: Number(weight),
     };
     setExercises([...exercises, newExercise]);
     setExerciseName('');
+    setSets('');
+    setReps('');
+    setWeight('');
   };
   
   const removeExercise = (id: number) => {
@@ -48,18 +52,31 @@ export default function WorkoutLoggerPage() {
         <Card className="w-full max-w-2xl">
           <CardHeader>
             <CardTitle>Log Your Workout</CardTitle>
+            <CardDescription>Add the details of your exercise below.</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="grid md:grid-cols-4 gap-4 mb-4">
-              <Input
-                placeholder="Exercise Name"
-                value={exerciseName}
-                onChange={e => setExerciseName(e.target.value)}
-                className="md:col-span-2"
-              />
-              <Input type="number" placeholder="Sets" value={sets} onChange={e => setSets(Number(e.target.value))} />
-              <Input type="number" placeholder="Reps" value={reps} onChange={e => setReps(Number(e.target.value))} />
-              <Input type="number" placeholder="Weight (kg)" value={weight} onChange={e => setWeight(Number(e.target.value))} className="md:col-start-2"/>
+            <div className="grid md:grid-cols-2 gap-4 mb-4">
+              <div className="md:col-span-2 space-y-2">
+                <Label htmlFor="ex-name">Exercise Name</Label>
+                <Input
+                  id="ex-name"
+                  placeholder="e.g. Bench Press"
+                  value={exerciseName}
+                  onChange={e => setExerciseName(e.target.value)}
+                />
+              </div>
+               <div className="space-y-2">
+                 <Label htmlFor="ex-sets">Sets</Label>
+                <Input id="ex-sets" type="number" placeholder="3" value={sets} onChange={e => setSets(e.target.value)} />
+               </div>
+               <div className="space-y-2">
+                <Label htmlFor="ex-reps">Reps</Label>
+                <Input id="ex-reps" type="number" placeholder="10" value={reps} onChange={e => setReps(e.target.value)} />
+                </div>
+                 <div className="space-y-2">
+                <Label htmlFor="ex-weight">Weight (kg)</Label>
+                <Input id="ex-weight" type="number" placeholder="50" value={weight} onChange={e => setWeight(e.target.value)} />
+              </div>
               <Button onClick={addExercise} className="md:col-span-2">
                 <Plus className="mr-2" /> Add Exercise
               </Button>
@@ -73,10 +90,10 @@ export default function WorkoutLoggerPage() {
                        <Dumbbell className="text-primary"/>
                        <p className="font-semibold">{ex.name}</p>
                     </div>
-                    <div className="flex items-center gap-4 text-sm">
-                      <p>{ex.sets} sets</p>
-                      <p>{ex.reps} reps</p>
-                      <p>{ex.weight} kg</p>
+                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                      <p><span className="font-medium text-foreground">{ex.sets}</span> sets</p>
+                      <p><span className="font-medium text-foreground">{ex.reps}</span> reps</p>
+                      <p><span className="font-medium text-foreground">{ex.weight}</span> kg</p>
                     </div>
                     <Button variant="ghost" size="icon" onClick={() => removeExercise(ex.id)}>
                       <X className="w-4 h-4"/>

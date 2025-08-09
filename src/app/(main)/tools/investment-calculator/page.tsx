@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -32,18 +32,27 @@ export default function InvestmentCalculatorPage() {
     const newResults: CalculationResult[] = [{ year: 0, value: initialAmount }];
 
     for (let year = 1; year <= term; year++) {
+      let yearEndValue = futureValue;
       for (let month = 1; month <= 12; month++) {
-        futureValue += monthlyContribution;
-        futureValue *= (1 + monthlyInterestRate);
+        yearEndValue += monthlyContribution;
+        yearEndValue *= (1 + monthlyInterestRate);
       }
+      futureValue = yearEndValue;
       newResults.push({ year: year, value: Math.round(futureValue) });
     }
     setResults(newResults);
   };
   
-  useState(() => {
+  useEffect(() => {
     calculateInvestment();
-  });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialAmount, monthlyContribution, interestRate, term]);
+
+
+  const handleCalculation = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    calculateInvestment();
+  }
 
   return (
     <div className="flex flex-col h-full">
@@ -59,21 +68,21 @@ export default function InvestmentCalculatorPage() {
           <CardContent className="space-y-4">
               <div>
                 <Label htmlFor="initial-amount">Initial Amount ($)</Label>
-                <Input id="initial-amount" type="number" value={initialAmount} onChange={(e) => setInitialAmount(Number(e.target.value))} />
+                <Input id="initial-amount" type="number" value={initialAmount} onChange={(e) => setInitialAmount(Number(e.target.value) || 0)} />
               </div>
               <div>
                 <Label htmlFor="monthly-contribution">Monthly Contribution ($)</Label>
-                <Input id="monthly-contribution" type="number" value={monthlyContribution} onChange={(e) => setMonthlyContribution(Number(e.target.value))} />
+                <Input id="monthly-contribution" type="number" value={monthlyContribution} onChange={(e) => setMonthlyContribution(Number(e.target.value) || 0)} />
               </div>
               <div>
                 <Label htmlFor="interest">Estimated Annual Interest Rate (%)</Label>
-                <Input id="interest" type="number" value={interestRate} onChange={(e) => setInterestRate(Number(e.target.value))} />
+                <Input id="interest" type="number" value={interestRate} onChange={(e) => setInterestRate(Number(e.target.value) || 0)} />
               </div>
               <div>
                 <Label htmlFor="term">Investment Term (Years)</Label>
-                <Input id="term" type="number" value={term} onChange={(e) => setTerm(Number(e.target.value))} />
+                <Input id="term" type="number" value={term} onChange={(e) => setTerm(Number(e.target.value) || 0)} />
               </div>
-              <Button onClick={calculateInvestment} className="w-full">
+              <Button onClick={handleCalculation} className="w-full">
                 <Calculator className="mr-2" />
                 Calculate
               </Button>
@@ -88,7 +97,7 @@ export default function InvestmentCalculatorPage() {
                     <BarChart accessibilityLayer data={results} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
                         <CartesianGrid vertical={false} />
                         <XAxis dataKey="year" tickLine={false} axisLine={false} tickMargin={8} name="Year"/>
-                        <YAxis tickLine={false} axisLine={false} tickMargin={8} tickFormatter={(value) => `$${value/1000}k`} />
+                        <YAxis tickLine={false} axisLine={false} tickMargin={8} tickFormatter={(value) => `$${Number(value)/1000}k`} />
                         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
                         <Bar dataKey="value" fill="hsl(var(--primary))" radius={4} />
                     </BarChart>
