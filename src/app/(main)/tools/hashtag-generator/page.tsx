@@ -6,7 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Copy, Hash, Sparkles } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { generateHashtags } from '@/app/actions/social';
+import { getHashtagSuggestions } from '@/ai/flows/hashtag-generator';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function HashtagGeneratorPage() {
@@ -19,18 +19,19 @@ export default function HashtagGeneratorPage() {
     if (!topic.trim()) return;
     setIsLoading(true);
     setHashtags([]);
-    const result = await generateHashtags(topic);
-    setIsLoading(false);
-    if (result.success && result.data) {
-      setHashtags(result.data.hashtags);
-    } else {
-      toast({ variant: 'destructive', title: 'Error', description: result.error });
+    try {
+      const result = await getHashtagSuggestions(topic);
+      setHashtags(result.hashtags);
+    } catch (e) {
+      toast({ variant: 'destructive', title: 'Error', description: 'Could not generate hashtags.' });
+    } finally {
+      setIsLoading(false);
     }
   };
 
   const copyToClipboard = () => {
     if (hashtags.length > 0) {
-      navigator.clipboard.writeText(hashtags.join(' '));
+      navigator.clipboard.writeText(hashtags.map(h => `#${h}`).join(' '));
       toast({ title: 'Copied!', description: 'Hashtags copied to clipboard.' });
     }
   };
