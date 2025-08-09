@@ -39,6 +39,10 @@ import {
   Flame,
   PersonStanding,
   Footprints,
+  Instagram,
+  Linkedin,
+  MessageSquare,
+  Twitter,
 } from 'lucide-react';
 
 export interface Tool {
@@ -318,6 +322,34 @@ export const toolCategories: ToolCategory[] = [
         description: 'AI-powered tool to generate relevant hashtags.',
         path: '/tools/hashtag-generator',
         icon: Hash,
+        category: 'Social Media',
+      },
+       {
+        name: 'AI Post Generator',
+        description: 'Generate engaging social media posts from a prompt.',
+        path: '/tools/social-post-generator',
+        icon: MessageSquare,
+        category: 'Social Media',
+      },
+      {
+        name: 'AI Tweet Generator',
+        description: 'Generate witty and concise tweets for X.',
+        path: '/tools/tweet-generator',
+        icon: Twitter,
+        category: 'Social Media',
+      },
+      {
+        name: 'AI Instagram Caption',
+        description: 'Generate creative captions for your photos.',
+        path: '/tools/instagram-caption-generator',
+        icon: Instagram,
+        category: 'Social Media',
+      },
+      {
+        name: 'AI LinkedIn Post',
+        description: 'Generate professional posts for your network.',
+        path: '/tools/linkedin-post-generator',
+        icon: Linkedin,
         category: 'Social Media',
       },
     ],
