@@ -11,19 +11,13 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const HashtagSuggestionsInputSchema = z.string().describe('The topic or content of the social media post.');
+const HashtagSuggestionsInputSchema = z.string().describe('The topic or content of the social media post.');
 export type HashtagSuggestionsInput = z.infer<typeof HashtagSuggestionsInputSchema>;
 
 const HashtagSuggestionsOutputSchema = z.object({
   hashtags: z.array(z.string()).describe('A list of 10-15 relevant hashtags, without the # prefix.'),
 });
 export type HashtagSuggestionsOutput = z.infer<typeof HashtagSuggestionsOutputSchema>;
-
-export async function getHashtagSuggestions(
-  input: HashtagSuggestionsInput
-): Promise<HashtagSuggestionsOutput> {
-  return hashtagGeneratorFlow(input);
-}
 
 const hashtagGeneratorPrompt = ai.definePrompt({
   name: 'hashtagGeneratorPrompt',
@@ -48,3 +42,9 @@ const hashtagGeneratorFlow = ai.defineFlow(
     return output!;
   }
 );
+
+export async function getHashtagSuggestions(
+  input: HashtagSuggestionsInput
+): Promise<HashtagSuggestionsOutput> {
+  return hashtagGeneratorFlow(input);
+}
