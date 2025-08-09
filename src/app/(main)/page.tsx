@@ -22,11 +22,11 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {popularTools.map((tool) => (
             <Link href={tool.path} key={tool.name} className="group">
-              <Card className="h-full transition-all duration-300 group-hover:shadow-lg group-hover:border-primary group-hover:-translate-y-1 group-hover:scale-[1.02]">
+              <Card className="h-full transition-all duration-300 group-hover:shadow-xl group-hover:border-primary group-hover:-translate-y-2 group-hover:scale-[1.03]">
                 <CardHeader>
                   <div className="flex justify-between items-start">
                     <div className="flex items-center gap-4">
-                      <div className="bg-primary/10 p-3 rounded-full">
+                      <div className="bg-primary/10 p-3 rounded-full transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/20">
                         <tool.icon className="w-6 h-6 text-primary" />
                       </div>
                       <CardTitle className="font-headline">{tool.name}</CardTitle>

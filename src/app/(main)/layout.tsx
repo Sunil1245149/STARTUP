@@ -11,6 +11,7 @@ import {
   SidebarMenuButton,
   SidebarGroup,
   SidebarGroupLabel,
+  SidebarRail,
 } from "@/components/ui/sidebar"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -27,7 +28,7 @@ export default function MainLayout({
 }) {
   return (
     <SidebarProvider>
-      <Sidebar>
+      <Sidebar collapsible="icon">
         <SidebarHeader>
           <Logo />
         </SidebarHeader>
@@ -42,7 +43,7 @@ export default function MainLayout({
                 {category.tools.length > 0 ? (
                   category.tools.map((tool) => (
                     <SidebarMenuItem key={tool.name}>
-                      <SidebarMenuButton asChild>
+                      <SidebarMenuButton asChild tooltip={tool.name}>
                         <Link href={tool.path}>
                           <tool.icon />
                           <span>{tool.name}</span>
@@ -58,10 +59,11 @@ export default function MainLayout({
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
-          <p className="text-xs text-muted-foreground p-2">
+           <p className="text-xs text-muted-foreground p-2 text-center group-data-[collapsible=icon]:hidden">
             Created by Sunil Sakhare
           </p>
         </SidebarFooter>
+        <SidebarRail />
       </Sidebar>
       <SidebarInset>
         <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-16 sm:px-6">
