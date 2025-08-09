@@ -31,6 +31,10 @@ import {
   Link,
   Binary,
   BookType,
+  Landmark,
+  HandCoins,
+  TicketPercent,
+  Wallet,
 } from 'lucide-react';
 
 export interface Tool {
@@ -186,6 +190,34 @@ export const toolCategories: ToolCategory[] = [
         icon: TrendingUp,
         category: 'Financial',
         isPopular: true,
+      },
+      {
+        name: 'Loan Calculator',
+        description: 'Calculate monthly loan payments and total interest.',
+        path: '/tools/loan-calculator',
+        icon: Landmark,
+        category: 'Financial',
+      },
+      {
+        name: 'Tip Calculator',
+        description: 'Calculate tips and split bills easily.',
+        path: '/tools/tip-calculator',
+        icon: HandCoins,
+        category: 'Financial',
+      },
+      {
+        name: 'Discount Calculator',
+        description: 'Calculate the final price after a discount.',
+        path: '/tools/discount-calculator',
+        icon: TicketPercent,
+        category: 'Financial',
+      },
+      {
+        name: 'Salary Calculator',
+        description: 'Convert between different pay frequencies.',
+        path: '/tools/salary-calculator',
+        icon: Wallet,
+        category: 'Financial',
       },
     ],
   },
