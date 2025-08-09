@@ -1,7 +1,6 @@
 import {
   type LucideIcon,
   LayoutTemplate,
-  FileText,
   Palette,
   Code,
   Sigma,
@@ -9,14 +8,14 @@ import {
   BookOpen,
   Share2,
   Lock,
-  FileCog,
+  ListTodo,
+  Paintbrush,
   FileJson,
-  Calculator,
-  BrainCircuit,
-  CalendarClock,
-  KeyRound,
-  FileCheck,
-  Heart,
+  TrendingUp,
+  Dumbbell,
+  Keyboard,
+  Hash,
+  ShieldCheck
 } from 'lucide-react';
 
 export interface Tool {
@@ -40,10 +39,10 @@ export const toolCategories: ToolCategory[] = [
     icon: LayoutTemplate,
     tools: [
       {
-        name: 'Resume/Biodata Maker',
-        description: 'Build a professional resume with our templates.',
-        path: '/tools/resume-builder',
-        icon: FileText,
+        name: 'To-Do List',
+        description: 'A simple and effective task manager.',
+        path: '/tools/todo-list',
+        icon: ListTodo,
         category: 'Productivity',
         isPopular: true,
       },
@@ -54,10 +53,10 @@ export const toolCategories: ToolCategory[] = [
     icon: Palette,
     tools: [
       {
-        name: 'Color Palette Generator',
-        description: 'Create beautiful color palettes for your projects.',
-        path: '/tools/color-palette-generator',
-        icon: Palette,
+        name: 'Gradient Generator',
+        description: 'Create beautiful CSS gradients.',
+        path: '/tools/gradient-generator',
+        icon: Paintbrush,
         category: 'Design',
         isPopular: true,
       },
@@ -68,19 +67,12 @@ export const toolCategories: ToolCategory[] = [
     icon: Code,
     tools: [
       {
-        name: 'Code Formatter',
-        description: 'Format your code snippets beautifully.',
-        path: '/tools/code-formatter',
+        name: 'JSON to CSV Converter',
+        description: 'Convert JSON data into CSV format.',
+        path: '/tools/json-to-csv',
         icon: FileJson,
         category: 'Development',
         isPopular: true,
-      },
-      {
-        name: 'Markdown to HTML',
-        description: 'Convert Markdown text to HTML.',
-        path: '/tools/markdown-to-html',
-        icon: FileCheck,
-        category: 'Development',
       },
     ],
   },
@@ -88,11 +80,11 @@ export const toolCategories: ToolCategory[] = [
     name: 'Financial',
     icon: Sigma,
     tools: [
-      {
-        name: 'Loan Calculator',
-        description: 'Calculate your loan payments and interest.',
-        path: '/tools/loan-calculator',
-        icon: Calculator,
+       {
+        name: 'Investment Calculator',
+        description: 'Project investment growth over time.',
+        path: '/tools/investment-calculator',
+        icon: TrendingUp,
         category: 'Financial',
         isPopular: true,
       },
@@ -103,10 +95,10 @@ export const toolCategories: ToolCategory[] = [
     icon: HeartPulse,
     tools: [
        {
-        name: 'BMI Calculator',
-        description: 'Calculate your Body Mass Index.',
-        path: '/tools/bmi-calculator',
-        icon: Heart,
+        name: 'Workout Logger',
+        description: 'Track your exercises, sets, and reps.',
+        path: '/tools/workout-logger',
+        icon: Dumbbell,
         category: 'Health & Fitness',
       },
     ],
@@ -115,11 +107,11 @@ export const toolCategories: ToolCategory[] = [
     name: 'Education',
     icon: BookOpen,
     tools: [
-       {
-        name: 'Flashcard Maker',
-        description: 'Create and study with your own flashcards.',
-        path: '/tools/flashcard-maker',
-        icon: BrainCircuit,
+      {
+        name: 'Typing Speed Test',
+        description: 'Measure your typing speed and accuracy.',
+        path: '/tools/typing-speed-test',
+        icon: Keyboard,
         category: 'Education',
       },
     ],
@@ -129,10 +121,10 @@ export const toolCategories: ToolCategory[] = [
     icon: Share2,
     tools: [
       {
-        name: 'Post Scheduler',
-        description: 'Schedule your social media posts in advance.',
-        path: '/tools/post-scheduler',
-        icon: CalendarClock,
+        name: 'Hashtag Generator',
+        description: 'AI-powered tool to generate relevant hashtags.',
+        path: '/tools/hashtag-generator',
+        icon: Hash,
         category: 'Social Media',
       },
     ],
@@ -142,10 +134,10 @@ export const toolCategories: ToolCategory[] = [
     icon: Lock,
     tools: [
       {
-        name: 'Password Generator',
-        description: 'Generate strong and secure passwords.',
-        path: '/tools/password-generator',
-        icon: KeyRound,
+        name: 'Text Encryptor',
+        description: 'Encrypt and decrypt text messages.',
+        path: '/tools/text-encryptor',
+        icon: ShieldCheck,
         category: 'Privacy & Security',
       },
     ],
