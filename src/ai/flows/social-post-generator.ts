@@ -11,7 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const SocialPostInputSchema = z.object({
+const SocialPostInputSchema = z.object({
   platform: z.enum(['Generic', 'Twitter', 'Instagram', 'LinkedIn']).describe('The social media platform for the post.'),
   prompt: z.string().describe('The topic or a detailed description for the post content.'),
   options: z.object({
@@ -22,7 +22,7 @@ export const SocialPostInputSchema = z.object({
 });
 export type SocialPostInput = z.infer<typeof SocialPostInputSchema>;
 
-export const SocialPostOutputSchema = z.object({
+const SocialPostOutputSchema = z.object({
   post: z.string().describe('The generated social media post content.'),
 });
 export type SocialPostOutput = z.infer<typeof SocialPostOutputSchema>;
