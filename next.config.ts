@@ -18,9 +18,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  devServer: {
-    allowedHosts: ["https://*.cloudworkstations.dev"],
-  }
 };
 
 export default nextConfig;
