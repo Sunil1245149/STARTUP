@@ -27,6 +27,10 @@ import {
   Copy,
   FlipHorizontal,
   Shapes,
+  QrCode,
+  Link,
+  Binary,
+  BookType,
 } from 'lucide-react';
 
 export interface Tool {
@@ -140,6 +144,34 @@ export const toolCategories: ToolCategory[] = [
         icon: FileJson,
         category: 'Development',
         isPopular: true,
+      },
+      {
+        name: 'QR Code Generator',
+        description: 'Generate a QR code from any text or URL.',
+        path: '/tools/qr-code-generator',
+        icon: QrCode,
+        category: 'Development',
+      },
+      {
+        name: 'URL Encoder / Decoder',
+        description: 'Encode and decode strings to be URL-safe.',
+        path: '/tools/url-encoder-decoder',
+        icon: Link,
+        category: 'Development',
+      },
+      {
+        name: 'Base64 Encoder / Decoder',
+        description: 'Convert text to and from Base64 encoding.',
+        path: '/tools/base64-encoder-decoder',
+        icon: Binary,
+        category: 'Development',
+      },
+      {
+        name: 'Lorem Ipsum Generator',
+        description: 'Generate placeholder text for your mockups.',
+        path: '/tools/lorem-ipsum-generator',
+        icon: BookType,
+        category: 'Development',
       },
     ],
   },
