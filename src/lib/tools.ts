@@ -10,6 +10,13 @@ import {
   Share2,
   Lock,
   FileCog,
+  FileJson,
+  Calculator,
+  BrainCircuit,
+  CalendarClock,
+  KeyRound,
+  FileCheck,
+  Heart,
 } from 'lucide-react';
 
 export interface Tool {
@@ -22,7 +29,7 @@ export interface Tool {
 }
 
 export interface ToolCategory {
-  name: string;
+  name:string;
   tools: Tool[];
   icon: LucideIcon;
 }
@@ -45,42 +52,107 @@ export const toolCategories: ToolCategory[] = [
   {
     name: 'Design',
     icon: Palette,
-    tools: [],
+    tools: [
+      {
+        name: 'Color Palette Generator',
+        description: 'Create beautiful color palettes for your projects.',
+        path: '/tools/color-palette-generator',
+        icon: Palette,
+        category: 'Design',
+        isPopular: true,
+      },
+    ],
   },
   {
     name: 'Development',
     icon: Code,
-    tools: [],
+    tools: [
+      {
+        name: 'Code Formatter',
+        description: 'Format your code snippets beautifully.',
+        path: '/tools/code-formatter',
+        icon: FileJson,
+        category: 'Development',
+      },
+    ],
   },
   {
     name: 'Financial',
     icon: Sigma,
-    tools: [],
+    tools: [
+      {
+        name: 'Loan Calculator',
+        description: 'Calculate your loan payments and interest.',
+        path: '/tools/loan-calculator',
+        icon: Calculator,
+        category: 'Financial',
+      },
+    ],
   },
   {
     name: 'Health & Fitness',
     icon: HeartPulse,
-    tools: [],
+    tools: [
+       {
+        name: 'BMI Calculator',
+        description: 'Calculate your Body Mass Index.',
+        path: '/tools/bmi-calculator',
+        icon: Heart,
+        category: 'Health & Fitness',
+      },
+    ],
   },
   {
     name: 'Education',
     icon: BookOpen,
-    tools: [],
+    tools: [
+       {
+        name: 'Flashcard Maker',
+        description: 'Create and study with your own flashcards.',
+        path: '/tools/flashcard-maker',
+        icon: BrainCircuit,
+        category: 'Education',
+      },
+    ],
   },
   {
     name: 'Social Media',
     icon: Share2,
-    tools: [],
+    tools: [
+      {
+        name: 'Post Scheduler',
+        description: 'Schedule your social media posts in advance.',
+        path: '/tools/post-scheduler',
+        icon: CalendarClock,
+        category: 'Social Media',
+      },
+    ],
   },
   {
     name: 'Privacy & Security',
     icon: Lock,
-    tools: [],
+    tools: [
+      {
+        name: 'Password Generator',
+        description: 'Generate strong and secure passwords.',
+        path: '/tools/password-generator',
+        icon: KeyRound,
+        category: 'Privacy & Security',
+      },
+    ],
   },
   {
     name: 'File Converters',
     icon: FileCog,
-    tools: [],
+    tools: [
+      {
+        name: 'Markdown to HTML',
+        description: 'Convert Markdown text to HTML.',
+        path: '/tools/markdown-to-html',
+        icon: FileCheck,
+        category: 'File Converters',
+      },
+    ],
   },
 ];
 
