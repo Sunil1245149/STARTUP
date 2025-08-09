@@ -20,6 +20,10 @@ import {
   Percent,
   GraduationCap,
   Timer,
+  CaseSensitive,
+  Calculator,
+  Shuffle,
+  FileCode,
 } from 'lucide-react';
 
 export interface Tool {
@@ -49,6 +53,34 @@ export const toolCategories: ToolCategory[] = [
         icon: ListTodo,
         category: 'Productivity',
         isPopular: true,
+      },
+      {
+        name: 'Word Counter',
+        description: 'Count words and characters in your text.',
+        path: '/tools/word-counter',
+        icon: Calculator,
+        category: 'Productivity',
+      },
+      {
+        name: 'Case Converter',
+        description: 'Convert text to different cases.',
+        path: '/tools/case-converter',
+        icon: CaseSensitive,
+        category: 'Productivity',
+      },
+      {
+        name: 'Markdown to HTML',
+        description: 'Convert Markdown to HTML in real-time.',
+        path: '/tools/markdown-to-html',
+        icon: FileCode,
+        category: 'Productivity',
+      },
+      {
+        name: 'Random Number Generator',
+        description: 'Generate random numbers in a range.',
+        path: '/tools/random-number-generator',
+        icon: Shuffle,
+        category: 'Productivity',
       },
     ],
   },
