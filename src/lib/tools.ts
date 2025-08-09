@@ -24,6 +24,9 @@ import {
   Calculator,
   Shuffle,
   FileCode,
+  Copy,
+  FlipHorizontal,
+  Shapes,
 } from 'lucide-react';
 
 export interface Tool {
@@ -95,6 +98,34 @@ export const toolCategories: ToolCategory[] = [
         icon: Paintbrush,
         category: 'Design',
         isPopular: true,
+      },
+       {
+        name: 'Color Palette Generator',
+        description: 'Generate harmonious color palettes.',
+        path: '/tools/color-palette-generator',
+        icon: Palette,
+        category: 'Design',
+      },
+      {
+        name: 'CSS Shadow Generator',
+        description: 'Create and customize box-shadow CSS.',
+        path: '/tools/css-shadow-generator',
+        icon: Copy,
+        category: 'Design',
+      },
+      {
+        name: 'Aspect Ratio Calculator',
+        description: 'Calculate dimensions based on aspect ratio.',
+        path: '/tools/aspect-ratio-calculator',
+        icon: FlipHorizontal,
+        category: 'Design',
+      },
+      {
+        name: 'SVG Shape Generator',
+        description: 'Generate simple SVG shapes and icons.',
+        path: '/tools/svg-shape-generator',
+        icon: Shapes,
+        category: 'Design',
       },
     ],
   },
