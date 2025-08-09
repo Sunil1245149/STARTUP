@@ -37,6 +37,8 @@ import {
   Wallet,
   Scale,
   Flame,
+  PersonStanding,
+  Footprints,
 } from 'lucide-react';
 
 export interface Tool {
@@ -247,6 +249,20 @@ export const toolCategories: ToolCategory[] = [
         description: 'Estimate your daily calorie needs.',
         path: '/tools/tdee-calculator',
         icon: Flame,
+        category: 'Health & Fitness',
+      },
+       {
+        name: 'Body Fat Calculator',
+        description: 'Estimate body fat percentage.',
+        path: '/tools/body-fat-calculator',
+        icon: PersonStanding,
+        category: 'Health & Fitness',
+      },
+      {
+        name: 'Pace Calculator',
+        description: 'Calculate running pace, time or distance.',
+        path: '/tools/pace-calculator',
+        icon: Footprints,
         category: 'Health & Fitness',
       },
     ],
