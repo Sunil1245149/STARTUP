@@ -17,6 +17,9 @@ import {
   Hash,
   ShieldCheck,
   Layers,
+  Percent,
+  GraduationCap,
+  Timer,
 } from 'lucide-react';
 
 export interface Tool {
@@ -122,6 +125,27 @@ export const toolCategories: ToolCategory[] = [
         icon: Layers,
         category: 'Education',
         isPopular: true,
+      },
+      {
+        name: 'Grade Calculator',
+        description: 'Calculate your final course grade.',
+        path: '/tools/grade-calculator',
+        icon: Percent,
+        category: 'Education',
+      },
+      {
+        name: 'GPA Calculator',
+        description: 'Calculate your Grade Point Average.',
+        path: '/tools/gpa-calculator',
+        icon: GraduationCap,
+        category: 'Education',
+      },
+      {
+        name: 'Study Timer',
+        description: 'Pomodoro timer to manage study sessions.',
+        path: '/tools/study-timer',
+        icon: Timer,
+        category: 'Education',
       },
     ],
   },
